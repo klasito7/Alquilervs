@@ -23,10 +23,10 @@ header{background:var(--amarillo);padding:calc(env(safe-area-inset-top) + 14px) 
 .logo{width:38px;height:38px;flex:none}
 .perras{width:54px;height:42px;flex:none;object-fit:cover;border-radius:10px;border:2.5px solid var(--negro);margin-left:-4px;background:#c9a77a}
 nav{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
-nav button{flex:1 1 0;min-width:0;border:2px solid var(--negro);background:transparent;border-radius:999px;padding:7px 4px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+nav button{flex:1 1 0;min-width:0;border:2px solid var(--negro);background:transparent;border-radius:999px;padding:7px 4px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
 nav button.on{background:var(--negro);color:var(--amarillo)}
 nav .cuenta[hidden]{display:none}
-nav button[data-tab=robot]{flex:0 0 52px}
+nav button[data-tab=robot]{flex:0 0 44px}
 nav .cuenta{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--rojo);color:#fff;font-size:11px;line-height:18px}
 main{max-width:760px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 40px)}
 section{display:none}section.on{display:block}
@@ -93,6 +93,22 @@ h2:first-child{margin-top:4px}
 .toast.on{transform:translateX(-50%) translateY(0)}
 details{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:10px 12px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.check button{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.check button.si{background:#e3f3e8;border-color:var(--verde);color:#1d5c32}
+.check button.no{background:#fbe5e2;border-color:var(--rojo);color:#7b2c22;text-decoration:line-through}
+.check button.auto{cursor:default}
+.veredicto{font-size:13px;font-weight:800;margin-top:6px}
+.veredicto.ok{color:var(--verde)}.veredicto.falta{color:#9a6a00}.veredicto.mal{color:var(--rojo)}
+.anios{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}
+.anios a{flex:1 0 60px;text-align:center;text-decoration:none;border:1.5px solid var(--linea);background:#fff;border-radius:10px;padding:8px 0;font-weight:800}
+#actualizar{position:fixed;inset:0;z-index:50;background:rgba(23,20,15,.92);display:none;align-items:center;justify-content:center;padding:24px}
+#actualizar.on{display:flex}
+#actualizar .caja{background:var(--amarillo);border:3px solid var(--negro);border-radius:18px;padding:22px;max-width:360px;text-align:center}
+#actualizar h3{margin:6px 0 8px;font-size:22px;font-weight:900}
+#actualizar p{margin:0 0 16px;font-size:15px}
+.estadoVer{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
 @media (min-width:700px){
   #lista{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   #lista .aviso{margin:0}
@@ -109,8 +125,9 @@ summary{font-weight:700;cursor:pointer}
   </div>
   <nav>
     <button data-tab="avisos" class="on">Avisos<span class="cuenta" id="cNuevos" hidden></span></button>
-    <button data-tab="dueno">🔑 Dueños</button>
-    <button data-tab="milista">⭐ Lista<span class="cuenta" id="cLista" hidden style="background:#17140f;color:#f6c414"></span></button>
+    <button data-tab="dueno">Dueños</button>
+    <button data-tab="milista">Lista<span class="cuenta" id="cLista" hidden style="background:#17140f;color:#f6c414"></span></button>
+    <button data-tab="autos">Autos</button>
     <button data-tab="robot">🤖</button>
   </nav>
 </header>
@@ -162,7 +179,7 @@ summary{font-weight:700;cursor:pointer}
 
 <!-- DUEÑO DIRECTO -->
 <section id="dueno">
-  <div class="nota">Estos portales no dejan que un robot lea sus avisos, así que acá tenés las búsquedas armadas. Si ves uno que te gusta, pegá su link en <b>⭐ Lista</b> (o compartilo a esta app si la instalaste).</div>
+  <div class="nota">Estos portales no dejan que un robot lea sus avisos, así que acá tenés las búsquedas armadas. Si ves uno que te gusta, pegá su link en <b>Lista</b> (o compartilo a esta app si la instalaste).</div>
   <h2>ZonaProp · dueño directo</h2>
   <a class="portal" target="_blank" rel="noopener" href="https://www.zonaprop.com.ar/departamentos-alquiler-monte-grande-esteban-echeverria-dueno-directo.html"><span class="ico" style="background:#f15a29">ZP</span><div><b>Departamentos</b><small>Monte Grande · solo dueños</small></div><span class="flecha">›</span></a>
   <a class="portal" target="_blank" rel="noopener" href="https://www.zonaprop.com.ar/casas-alquiler-monte-grande-esteban-echeverria-dueno-directo.html"><span class="ico" style="background:#f15a29">ZP</span><div><b>Casas</b><small>Monte Grande · solo dueños</small></div><span class="flecha">›</span></a>
@@ -199,9 +216,57 @@ summary{font-weight:700;cursor:pointer}
   </details>
 </section>
 
+<!-- AUTOS -->
+<section id="autos">
+  <div class="filtros">
+    <b>Lo que buscás</b>
+    <div class="req" style="margin-top:8px">
+      <label class="campo">Año desde<input type="number" id="aDesde" inputmode="numeric"></label>
+      <label class="campo">Año hasta<input type="number" id="aHasta" inputmode="numeric"></label>
+      <label class="campo" style="grid-column:1/-1">Presupuesto máximo ($)<input type="number" id="aPresu" inputmode="numeric" step="500000" placeholder="Poné cuánto querés gastar"></label>
+    </div>
+    <div class="fila" style="margin-top:8px" id="aComb"></div>
+    <p style="font-size:13px;color:var(--gris);margin:8px 0 0">Además: sedán, aire acondicionado, 4 o 5 plazas, que esté andando, VTV al día y, si tiene GNC, oblea al día. Solo dueño directo, en Monte Grande o alrededores.</p>
+  </div>
+
+  <h2>Buscar (dueño directo)</h2>
+  <a class="portal" target="_blank" rel="noopener" id="lnkML"><span class="ico" style="background:#ffe600;color:#2d3277">ML</span><div><b>MercadoLibre · Esteban Echeverría</b><small>Solo dueño directo. Adentro elegí Sedán, el año y tu precio.</small></div><span class="flecha">›</span></a>
+  <div style="font-size:13px;font-weight:700;color:var(--gris);margin:0 2px 6px">MercadoLibre por año (zona sur, dueño directo)</div>
+  <div class="anios" id="aAnios"></div>
+  <a class="portal" target="_blank" rel="noopener" id="lnkMLgnc"><span class="ico" style="background:#ffe600;color:#2d3277">ML</span><div><b>MercadoLibre · con GNC</b><small>Zona sur, dueño directo</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" id="lnkFB"><span class="ico" style="background:#1877f2">FB</span><div><b>Marketplace de Facebook</b><small id="lnkFBtxt">Sedanes, con tus años y tu presupuesto</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" id="lnkG"><span class="ico" style="background:#4285f4">G</span><div><b>Google, última semana</b><small>"dueño directo" sedán en Monte Grande</small></div><span class="flecha">›</span></a>
+
+  <h2>Mis autos</h2>
+  <form class="form" id="formAuto">
+    <b>＋ Anotar un auto que viste</b>
+    <input type="url" id="cUrl" placeholder="Link del aviso (opcional)">
+    <input type="text" id="cNombre" placeholder="Qué auto es (ej. Corsa Classic 1.4)" required>
+    <div class="fila">
+      <input type="number" id="cAnio" placeholder="Año" inputmode="numeric" style="flex:1 1 80px">
+      <input type="number" id="cPrecio" placeholder="Precio $" inputmode="numeric" style="flex:2 1 120px">
+    </div>
+    <select id="cComb"><option value="">Combustible</option><option>Nafta</option><option>Diésel</option><option>Nafta + GNC</option></select>
+    <button class="btn amarillo" type="submit">Guardar auto</button>
+  </form>
+  <div class="nota">Tocá cada requisito a medida que lo confirmás con el dueño: <b>una vez = sí</b>, <b>dos = no</b>, <b>tres = sin saber</b>. Pedile la patente para revisar la VTV y la oblea de GNC.</div>
+  <div id="autosLista"></div>
+  <details>
+    <summary>Cómo chequear papeles</summary>
+    <ul style="font-size:14px;padding-left:18px;margin:8px 0 0">
+      <li><b>VTV:</b> en la web de VTV de Provincia podés consultar las verificaciones con la patente.</li>
+      <li><b>Oblea de GNC:</b> mirá la oblea del parabrisas (el mes perforado es el vencimiento) o escaneala con la app oficial <b>Oblea &amp; GNV</b> de ENARGAS.</li>
+      <li><b>Que esté andando:</b> pedí arrancarlo en frío y dar una vuelta. Si podés, llevalo a un mecánico de confianza.</li>
+      <li>Nunca mandes seña sin haber visto el auto y los papeles a nombre del que vende.</li>
+    </ul>
+    <a class="btn claro" style="display:block;margin-top:10px" target="_blank" rel="noopener" href="https://vtvpba.minfra.gba.gob.ar/">Abrir VTV Provincia</a>
+  </details>
+</section>
+
 <!-- ROBOT -->
 <section id="robot">
-  <div class="nota">El robot revisa las webs de las inmobiliarias tres veces por día (6, 13 y 19 h) y junta sus alquileres acá. No lee ZonaProp, Argenprop ni Facebook.</div>
+  <div class="nota">El robot revisa las webs de las inmobiliarias tres veces por día (6, 13 y 19 h) y junta sus alquileres acá; la lista se actualiza sola. La app en sí se actualiza cuando hay una versión nueva. No lee ZonaProp, Argenprop ni Facebook.</div>
+  <div class="filtros estadoVer"><span id="verTxt">Versión …</span><button class="btn claro chico" id="verBuscar" type="button">Buscar actualización</button></div>
   <div class="filtros" id="estadoFuentes">Cargando…</div>
   <details>
     <summary>Sumar otra inmobiliaria</summary>
@@ -210,6 +275,12 @@ summary{font-weight:700;cursor:pointer}
 </section>
 </main>
 <div class="toast" id="toast"></div>
+<div id="actualizar" role="dialog" aria-modal="true"><div class="caja">
+  <div style="font-size:40px">🔄</div>
+  <h3>Hay una actualización</h3>
+  <p>Salió una versión nueva de Alquilervs. Actualizá para seguir usándola. Tu lista y tus autos no se borran.</p>
+  <button class="btn" id="btnActualizar" type="button" style="width:100%;padding:13px">Actualizar ahora</button>
+</div></div>
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -406,6 +477,147 @@ async function cargar() {
   pintar(); pintarRobot();
   if (datos.actualizado) guardar('ultimaVisita', datos.actualizado);
 }
+
+// ===== AUTOS =====
+const COMBS = ['Nafta', 'Diésel', 'GNC'];
+let req = Object.assign({ desde: 2007, hasta: 2012, presu: '', combs: ['Nafta', 'Diésel', 'GNC'] }, leer('autoReq', {}));
+let autos = leer('autos', []);
+const REQS = [['sedan', 'Sedán'], ['aire', 'Aire'], ['plazas', '4-5 plazas'], ['andando', 'Andando'], ['vtv', 'VTV al día'], ['oblea', 'Oblea GNC'], ['dueno', 'Dueño directo']];
+const ESTADOS_AUTO = ['Para ver', 'Llamé', 'Lo vi', 'Me gusta', 'Descartado'];
+
+function linksAutos() {
+  const ml = 'https://autos.mercadolibre.com.ar/';
+  $('#lnkML').href = ml + 'bsas-gba-sur/esteban-echeverria/dueno-directo/';
+  $('#lnkMLgnc').href = ml + 'gnc/bsas-gba-sur/dueno-directo/';
+  const d = +req.desde || 2007, h = +req.hasta || 2012, anios = [];
+  for (let y = Math.min(d, h); y <= Math.max(d, h) && anios.length < 12; y++) anios.push(y);
+  $('#aAnios').innerHTML = anios.map(y => `<a target="_blank" rel="noopener" href="${ml}bsas-gba-sur/${y}/dueno-directo/">${y}</a>`).join('');
+  const fb = new URL('https://www.facebook.com/marketplace/category/vehicles');
+  fb.searchParams.set('minYear', d); fb.searchParams.set('maxYear', h); fb.searchParams.set('carType', 'sedan');
+  if (+req.presu) fb.searchParams.set('maxPrice', +req.presu);
+  fb.searchParams.set('exact', 'false');
+  $('#lnkFB').href = fb.toString();
+  $('#lnkFBtxt').textContent = `Sedanes ${d}-${h}${+req.presu ? ' hasta $ ' + (+req.presu).toLocaleString('es-AR') : ''}`;
+  $('#lnkG').href = 'https://www.google.com/search?tbs=qdr:w&q=' + encodeURIComponent(`"dueño directo" sedán ${req.combs.includes('GNC') ? 'GNC ' : ''}"Monte Grande" ${d}..${h}`);
+}
+function pintarReq() {
+  $('#aDesde').value = req.desde; $('#aHasta').value = req.hasta; $('#aPresu').value = req.presu;
+  $('#aComb').innerHTML = COMBS.map(c => `<button type="button" class="chip ${req.combs.includes(c) ? 'on' : ''}" data-comb="${c}">${c}</button>`).join('');
+  linksAutos();
+}
+[['#aDesde', 'desde'], ['#aHasta', 'hasta'], ['#aPresu', 'presu']].forEach(([sel, k]) => $(sel).addEventListener('input', e => { req[k] = e.target.value; guardar('autoReq', req); linksAutos(); pintarAutos(); }));
+$('#aComb').onclick = e => {
+  const b = e.target.closest('[data-comb]'); if (!b) return;
+  const c = b.dataset.comb; req.combs = req.combs.includes(c) ? req.combs.filter(x => x !== c) : [...req.combs, c];
+  guardar('autoReq', req); pintarReq(); pintarAutos();
+};
+
+function evaluar(a) {
+  const falta = [], mal = [];
+  const anioOk = a.anio ? (a.anio >= Math.min(req.desde, req.hasta) && a.anio <= Math.max(req.desde, req.hasta)) : null;
+  if (anioOk === false) mal.push('año'); if (anioOk === null) falta.push('año');
+  const presu = +req.presu;
+  if (presu && a.precio) { if (a.precio > presu) mal.push('precio'); }
+  else if (!a.precio) falta.push('precio');
+  const gnc = (a.comb || '').includes('GNC');
+  if (a.comb) {
+    const quiere = gnc ? req.combs.includes('GNC') || req.combs.includes('Nafta') : req.combs.includes(a.comb);
+    if (!quiere) mal.push('combustible');
+  } else falta.push('combustible');
+  REQS.forEach(([k, n]) => {
+    if (k === 'oblea' && !gnc) return;
+    const v = (a.req || {})[k];
+    if (v === 'no') mal.push(n); else if (v !== 'si') falta.push(n);
+  });
+  return { mal, falta, anioOk, gnc };
+}
+function pintarAutos() {
+  const ev = autos.map(a => ({ a, e: evaluar(a) }));
+  const peso = x => x.a.estado === 'Descartado' ? 3 : x.e.mal.length ? 2 : x.e.falta.length ? 1 : 0;
+  ev.sort((x, y) => peso(x) - peso(y) || (x.a.precio || 1e15) - (y.a.precio || 1e15));
+  $('#autosLista').innerHTML = ev.length ? ev.map(({ a, e }) => {
+    const presu = +req.presu;
+    const chips = [
+      `<button class="auto ${e.anioOk === true ? 'si' : e.anioOk === false ? 'no' : ''}">${a.anio || 'Año ?'}</button>`,
+      `<button class="auto ${presu && a.precio ? (a.precio <= presu ? 'si' : 'no') : ''}">${a.precio ? '$ ' + a.precio.toLocaleString('es-AR') : 'Precio ?'}</button>`,
+      `<button class="auto ${e.mal.includes('combustible') ? 'no' : a.comb ? 'si' : ''}">${esc(a.comb || 'Combustible ?')}</button>`,
+      ...REQS.filter(([k]) => k !== 'oblea' || e.gnc).map(([k, n]) => {
+        const v = (a.req || {})[k];
+        return `<button data-req="${k}" data-auto="${a.id}" class="${v || ''}">${v === 'si' ? '✓ ' : v === 'no' ? '✗ ' : ''}${n}</button>`;
+      })].join('');
+    const ver = e.mal.length ? `<div class="veredicto mal">✗ No cumple: ${esc(e.mal.join(', '))}</div>`
+      : e.falta.length ? `<div class="veredicto falta">Falta confirmar: ${esc(e.falta.join(', '))}</div>`
+      : '<div class="veredicto ok">✓ Cumple todo</div>';
+    return `<div class="item" data-estado="${a.estado === 'Lo vi' ? 'Visité' : esc(a.estado)}">
+      <div class="top"><div><b>${esc(a.nombre)}</b>${a.url ? `<br><a class="link" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 55))}</a>` : ''}</div>
+        <button class="btn claro chico" data-borrarauto="${a.id}" title="Borrar">🗑</button></div>
+      <div class="check">${chips}</div>${ver}
+      <div class="fila" style="margin-top:8px"><select data-estadoauto="${a.id}">${ESTADOS_AUTO.map(x => `<option ${x === a.estado ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <textarea data-notaauto="${a.id}" placeholder="Notas: km, teléfono, detalles, qué te dijo…">${esc(a.nota || '')}</textarea>
+    </div>`;
+  }).join('') : '<div class="vacio"><b>Todavía no anotaste autos</b>Cuando veas uno que te interese, anotalo arriba y andá tildando lo que cumple.</div>';
+}
+$('#formAuto').onsubmit = e => {
+  e.preventDefault();
+  const comb = $('#cComb').value;
+  autos.unshift({ id: Date.now().toString(36), url: $('#cUrl').value.trim(), nombre: $('#cNombre').value.trim(), anio: +$('#cAnio').value || null,
+    precio: +$('#cPrecio').value || null, comb, req: { dueno: 'si' }, estado: 'Para ver', nota: '', fecha: new Date().toISOString() });
+  guardar('autos', autos); e.target.reset(); pintarAutos(); toast('🚗 Auto guardado');
+};
+$('#autosLista').addEventListener('click', e => {
+  const r = e.target.closest('[data-req]');
+  if (r) {
+    const a = autos.find(x => x.id === r.dataset.auto); a.req = a.req || {};
+    const v = a.req[r.dataset.req]; a.req[r.dataset.req] = v === 'si' ? 'no' : v === 'no' ? undefined : 'si';
+    guardar('autos', autos); pintarAutos(); return;
+  }
+  const b = e.target.closest('[data-borrarauto]');
+  if (b && confirmarBorrado(b)) { autos = autos.filter(x => x.id !== b.dataset.borrarauto); guardar('autos', autos); pintarAutos(); toast('Borrado'); }
+});
+$('#autosLista').addEventListener('change', e => {
+  const id = e.target.dataset.estadoauto; if (!id) return;
+  autos.find(x => x.id === id).estado = e.target.value; guardar('autos', autos); pintarAutos();
+});
+$('#autosLista').addEventListener('input', e => {
+  const id = e.target.dataset.notaauto; if (!id) return;
+  autos.find(x => x.id === id).nota = e.target.value; guardar('autos', autos);
+});
+pintarReq(); pintarAutos();
+
+// ===== ACTUALIZACIONES =====
+const VERSION = '2026-11-28.3';
+let ultimaRevision = 0;
+async function revisarVersion(manual) {
+  if (!manual && Date.now() - ultimaRevision < 60000) return;
+  ultimaRevision = Date.now();
+  try {
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    const v = (await r.json()).version;
+    if (v && v !== VERSION) {
+      $('#verTxt').innerHTML = `Versión ${VERSION} · <b style="color:var(--rojo)">hay una nueva (${esc(v)})</b>`;
+      $('#actualizar').classList.add('on'); document.body.style.overflow = 'hidden';
+    } else {
+      $('#verTxt').innerHTML = `Versión ${VERSION} · <b class="ok">✓ Estás al día</b>`;
+      if (manual) toast('✓ Ya tenés la última versión');
+    }
+  } catch (e) {
+    $('#verTxt').textContent = `Versión ${VERSION} · sin conexión para revisar`;
+    if (manual) toast('No se pudo revisar, ¿tenés internet?');
+  }
+}
+$('#verBuscar').onclick = () => revisarVersion(true);
+$('#btnActualizar').onclick = async () => {
+  $('#btnActualizar').textContent = 'Actualizando…';
+  try {
+    if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+  } catch (e) {}
+  location.replace(location.pathname + '?v=' + Date.now());
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(); });
+setInterval(revisarVersion, 5 * 60000);
+revisarVersion(true === false);
+
 cargar();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>

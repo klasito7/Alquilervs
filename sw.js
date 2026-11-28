@@ -1,5 +1,5 @@
 // Guarda la app para abrirla rápido; los avisos siempre se piden frescos.
-const CACHE = 'alquilervs-v2';
+const CACHE = 'alquilervs-v3';
 const APP = ['./', 'index.html', 'manifest.json', 'icono.svg', 'icono-192.png', 'vaca-clari.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(APP))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
