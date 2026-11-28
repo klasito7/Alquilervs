@@ -79,6 +79,26 @@ def recorrer_listado(fuente):
                     links.append(href)
             elif es_paginacion(href, url) and href not in vistas and href not in cola:
                 cola.append(href)
+    if fuente.get("paginas_json"):
+        # BuscadorProp carga más resultados con ?infinito=1&pagina=N (devuelve una lista de HTML)
+        for n in range(2, fuente.get("max_paginas", 10) + 1):
+            base = fuente["inicio"][0]
+            url = f"{base}{'&' if '?' in base else '?'}infinito=1&pagina={n}"
+            try:
+                partes = json.loads(bajar(url))
+            except Exception as e:
+                errores.append(f"página {n}: {e}")
+                break
+            if not partes:
+                break
+            antes = len(links)
+            for a in BeautifulSoup("".join(partes), "html.parser").find_all("a", href=True):
+                href = urldefrag(urljoin(base, a["href"]))[0]
+                if patron.search(urlparse(href).path) and href not in links:
+                    links.append(href)
+            vistas.add(url)
+            if len(links) == antes:
+                break
     return links, errores, len(vistas)
 
 
@@ -145,7 +165,15 @@ def mascotas_de(texto):
     return "?"
 
 
-def localidad_de(*textos):
+def localidad_de(direccion, *textos):
+    # en la dirección, la primera parte suele ser la calle (hay calles "Luis Guillón", "9 de Abril"...)
+    partes = [p for p in (direccion or "").split(",")[1:] if p.strip()]
+    if partes:
+        t = sin_tildes(",".join(partes))
+        hallados = [(t.find(sin_tildes(l)), l) for l in LOCALIDADES if sin_tildes(l) in t]
+        if hallados:
+            loc = min(hallados)[1]
+            return "9 de Abril" if loc == "Nueve de Abril" else loc
     for txt in textos:
         t = sin_tildes(txt)
         for loc in LOCALIDADES:
@@ -172,6 +200,9 @@ def leer_detalle(url, fuente):
     descripcion = meta(soup, "og:description", "description")
     imagen = meta(soup, "og:image")
     texto = re.sub(r"[ \t\r\f\v]+", " ", soup.get_text("\n", strip=True))
+    for corte in ("Propiedades relacionadas", "Propiedades similares", "Otras propiedades"):
+        if corte in texto:
+            texto = texto[:texto.index(corte)]
 
     direccion = ""
     for el in soup.select('[class*="address"], [class*="direccion"], [class*="ubicacion"], address'):
@@ -186,17 +217,21 @@ def leer_detalle(url, fuente):
 
     precio, moneda = buscar_precio(texto)
     expensas = None
-    m = re.search(r"expensas?\s*:?\s*\$\s?(\d{1,3}(?:\.\d{3})+|\d{4,})", texto, re.I)
+    m = re.search(r"expensas?\s*:?\s*\$\s?(\d{1,3}(?:\.\d{3})+|\d{4,})", texto, re.I) or \
+        re.search(r"\$\s?(\d{1,3}(?:\.\d{3})+|\d{4,})\s*\n?\s*de expensas", texto, re.I)
     if m:
         expensas = numero(m.group(1))
 
     cabecera = f"{titulo} {url}"
     sin = sin_tildes(cabecera + " " + texto[:3000])
+    operacion = re.search(r"^(Alquiler temporario|Alquiler temporal|Alquiler|Venta)$", texto, re.M)
     if fuente.get("solo_alquiler"):
         alquiler = True
+    elif operacion:
+        alquiler = operacion.group(1).startswith("Alquiler")
     else:
         alquiler = "alquiler" in sin_tildes(cabecera) or ("alquiler" in sin and "venta" not in sin_tildes(titulo))
-    temporal = bool(re.search(r"alquiler (temporal|temporario)|por (dia|noche|semana)\b", sin))
+    temporal = bool(re.search(r"alquiler (temporal|temporario)|por (dia|noche|semana)\b", sin)) or bool(operacion and "tempor" in operacion.group(1))
 
     return {
         "titulo": titulo[:160],
@@ -205,7 +240,7 @@ def leer_detalle(url, fuente):
         "expensas": expensas,
         "ambientes": entero(r"(\d{1,2})\s*amb", texto) or entero(r"ambientes\s*:?\s*\n?(\d{1,2})", texto),
         "dormitorios": entero(r"(\d{1,2})\s*dorm", texto) or entero(r"(?:habitaci[oó]n(?:es)?|dormitorios?)\s*:?\s*\n?(\d{1,2})", texto),
-        "m2": entero(r"(\d{2,4})(?:[.,]\d+)?\s*m(?:2|²|ts2)", texto),
+        "m2": entero(r"(\d{2,4})(?:[.,]\d+)?\s*m(?:2|²|ts2|\n2\b)", texto),
         "tipo": tipo_de(titulo + " " + url),
         "localidad": localidad_de(direccion, titulo, descripcion, texto[:4000]),
         "direccion": direccion[:120],

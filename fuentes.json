@@ -5,7 +5,9 @@
       "id": "gotelli",
       "nombre": "Gotelli Propiedades",
       "web": "https://www.gotellipropiedades.com.ar",
-      "inicio": ["https://www.gotellipropiedades.com.ar/estado/en-alquiler/"],
+      "inicio": [
+        "https://www.gotellipropiedades.com.ar/estado/en-alquiler/"
+      ],
       "detalle": "/propiedad/\\d+_",
       "solo_alquiler": true,
       "max_paginas": 10
@@ -15,30 +17,35 @@
       "nombre": "Gastón González Propiedades",
       "web": "https://gastongonzalezprop.com.ar",
       "inicio": [
-        "https://gastongonzalezprop.com.ar/estado/en-alquiler/",
-        "https://gastongonzalezprop.com.ar/ciudad/esteban-echeverria/"
+        "https://gastongonzalezprop.com.ar/properties-list/"
       ],
       "detalle": "/propiedad/[^/]+/?$",
       "solo_alquiler": false,
-      "max_paginas": 10
+      "max_paginas": 5
     },
     {
       "id": "ballestrero",
       "nombre": "Ballestrero Inmobiliaria",
       "web": "https://www.ballestreroinmob.com.ar",
-      "inicio": ["https://www.ballestreroinmob.com.ar/propiedades"],
+      "inicio": [
+        "https://www.ballestreroinmob.com.ar/propiedades/alquiler"
+      ],
       "detalle": "/propiedad/\\d+",
-      "solo_alquiler": false,
-      "max_paginas": 15
+      "solo_alquiler": true,
+      "max_paginas": 10,
+      "paginas_json": true
     },
     {
       "id": "aiello",
       "nombre": "Marcelo Aiello Inmobiliaria",
       "web": "https://www.marceloaiello.com.ar",
-      "inicio": ["https://www.marceloaiello.com.ar/propiedades"],
+      "inicio": [
+        "https://www.marceloaiello.com.ar/propiedades/alquiler"
+      ],
       "detalle": "/propiedad/\\d+",
-      "solo_alquiler": false,
-      "max_paginas": 15
+      "solo_alquiler": true,
+      "max_paginas": 10,
+      "paginas_json": true
     }
   ]
 }
