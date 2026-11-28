@@ -265,7 +265,7 @@ summary{font-weight:700;cursor:pointer}
 
 <!-- ROBOT -->
 <section id="robot">
-  <div class="nota">El robot revisa las webs de las inmobiliarias tres veces por día (6, 13 y 19 h) y junta sus alquileres acá; la lista se actualiza sola. La app en sí se actualiza cuando hay una versión nueva. No lee ZonaProp, Argenprop ni Facebook.</div>
+  <div class="nota">El robot revisa las webs de las inmobiliarias todos los días a las 6 de la mañana y junta sus alquileres acá; la lista se actualiza sola. La app se fija una vez por día si hay una versión nueva. No lee ZonaProp, Argenprop ni Facebook.</div>
   <div class="filtros estadoVer"><span id="verTxt">Versión …</span><button class="btn claro chico" id="verBuscar" type="button">Buscar actualización</button></div>
   <div class="filtros" id="estadoFuentes">Cargando…</div>
   <details>
@@ -585,18 +585,21 @@ $('#autosLista').addEventListener('input', e => {
 pintarReq(); pintarAutos();
 
 // ===== ACTUALIZACIONES =====
-const VERSION = '2026-11-28.3';
-let ultimaRevision = 0;
+const VERSION = '2026-11-28.4';
+const hoyStr = () => new Date().toLocaleDateString('es-AR');
 async function revisarVersion(manual) {
-  if (!manual && Date.now() - ultimaRevision < 60000) return;
-  ultimaRevision = Date.now();
+  // automática: una sola vez por día; manual: siempre
+  const pendiente = leer('versionNueva', '');
+  if (pendiente && pendiente !== VERSION && !manual) return mostrarActualizacion(pendiente);
+  if (!manual && leer('ultimaRevision', '') === hoyStr()) { $('#verTxt').innerHTML = `Versión ${VERSION} · <b class="ok">✓ revisada hoy</b>`; return; }
+  guardar('ultimaRevision', hoyStr());
   try {
     const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
     const v = (await r.json()).version;
     if (v && v !== VERSION) {
-      $('#verTxt').innerHTML = `Versión ${VERSION} · <b style="color:var(--rojo)">hay una nueva (${esc(v)})</b>`;
-      $('#actualizar').classList.add('on'); document.body.style.overflow = 'hidden';
+      guardar('versionNueva', v); mostrarActualizacion(v);
     } else {
+      guardar('versionNueva', '');
       $('#verTxt').innerHTML = `Versión ${VERSION} · <b class="ok">✓ Estás al día</b>`;
       if (manual) toast('✓ Ya tenés la última versión');
     }
@@ -604,6 +607,10 @@ async function revisarVersion(manual) {
     $('#verTxt').textContent = `Versión ${VERSION} · sin conexión para revisar`;
     if (manual) toast('No se pudo revisar, ¿tenés internet?');
   }
+}
+function mostrarActualizacion(v) {
+  $('#verTxt').innerHTML = `Versión ${VERSION} · <b style="color:var(--rojo)">hay una nueva (${esc(v)})</b>`;
+  $('#actualizar').classList.add('on'); document.body.style.overflow = 'hidden';
 }
 $('#verBuscar').onclick = () => revisarVersion(true);
 $('#btnActualizar').onclick = async () => {
@@ -615,8 +622,7 @@ $('#btnActualizar').onclick = async () => {
   location.replace(location.pathname + '?v=' + Date.now());
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) revisarVersion(); });
-setInterval(revisarVersion, 5 * 60000);
-revisarVersion(true === false);
+revisarVersion(false);
 
 cargar();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

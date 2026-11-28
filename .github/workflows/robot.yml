@@ -2,9 +2,7 @@ name: Robot de alquileres
 
 on:
   schedule:
-    - cron: "10 9 * * *"   # 6:10 hora argentina
-    - cron: "10 16 * * *"  # 13:10
-    - cron: "10 22 * * *"  # 19:10
+    - cron: "10 9 * * *"   # 6:10 hora argentina, una vez por día
   workflow_dispatch:
   push:
     branches: [main]
