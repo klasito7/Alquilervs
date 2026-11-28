@@ -1,0 +1,25 @@
+name: debug
+on:
+  push:
+    branches: [debug]
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p debug
+          UA="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36"
+          for u in \
+            "https://autos.mercadolibre.com.ar/sedan/bsas-gba-sur/2007-2012/dueno-directo/_PriceRange_0ARS-8000000ARS" \
+            "https://autos.mercadolibre.com.ar/sedan/bsas-gba-sur/esteban-echeverria/dueno-directo/" \
+            "https://autos.mercadolibre.com.ar/sedan/gnc/bsas-gba-sur/2007-2012/dueno-directo/" \
+            "https://autos.mercadolibre.com.ar/sedan/bsas-gba-sur/dueno-directo/_YearRange_2007-2012_PriceRange_0-8000000" \
+            "https://www.autocosmos.com.ar/auto/usado?pr=374&cd=837&c=2" ; do
+            t=$(curl -sL -A "$UA" -m 30 "$u" | tr '\n' ' ' | grep -oE '<title>[^<]*</title>|<h1[^>]*>[^<]*</h1>|"quantity":[0-9]+|[0-9.]+ resultados' | head -4 | tr '\n' ' ')
+            echo "$u => $t" >> debug/urls.txt
+          done
+          git config user.name d; git config user.email d@d
+          git add debug; git commit -m debug; git push -f origin HEAD:debug
