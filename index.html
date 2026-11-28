@@ -102,7 +102,7 @@ summary{font-weight:700;cursor:pointer}
 .veredicto{font-size:13px;font-weight:800;margin-top:6px}
 .veredicto.ok{color:var(--verde)}.veredicto.falta{color:#9a6a00}.veredicto.mal{color:var(--rojo)}
 .anios{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}
-.anios a{flex:1 0 60px;text-align:center;text-decoration:none;border:1.5px solid var(--linea);background:#fff;border-radius:10px;padding:8px 0;font-weight:800}
+.anios a{flex:1 0 60px;padding-left:6px;padding-right:6px;font-size:14px;text-align:center;text-decoration:none;border:1.5px solid var(--linea);background:#fff;border-radius:10px;padding:8px 0;font-weight:800}
 #actualizar{position:fixed;inset:0;z-index:50;background:rgba(23,20,15,.92);display:none;align-items:center;justify-content:center;padding:24px}
 #actualizar.on{display:flex}
 #actualizar .caja{background:var(--amarillo);border:3px solid var(--negro);border-radius:18px;padding:22px;max-width:360px;text-align:center}
@@ -190,8 +190,8 @@ summary{font-weight:700;cursor:pointer}
   <a class="portal" target="_blank" rel="noopener" href="https://www.argenprop.com/ph/alquiler/monte-grande"><span class="ico" style="background:#5a2d82">AP</span><div><b>PH</b><small>En "Más filtros" → Tipo de anunciante → Dueño directo</small></div><span class="flecha">›</span></a>
   <h2>Otros lugares</h2>
   <a class="portal" target="_blank" rel="noopener" href="https://inmuebles.mercadolibre.com.ar/alquiler/bsas-gba-sur/esteban-echeverria/dueno-directo/"><span class="ico" style="background:#ffe600;color:#2d3277">ML</span><div><b>MercadoLibre</b><small>Esteban Echeverría · dueño directo (suele haber pocos)</small></div><span class="flecha">›</span></a>
-  <a class="portal" target="_blank" rel="noopener" href="https://www.facebook.com/marketplace/search/?query=alquiler%20monte%20grande"><span class="ico" style="background:#1877f2">FB</span><div><b>Marketplace de Facebook</b><small>"alquiler monte grande"</small></div><span class="flecha">›</span></a>
-  <a class="portal" target="_blank" rel="noopener" href="https://www.facebook.com/search/groups/?q=alquileres%20monte%20grande"><span class="ico" style="background:#1877f2">FB</span><div><b>Grupos de Facebook</b><small>Muchos dueños publican en grupos del barrio</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" data-copiar="alquiler monte grande" href="https://www.facebook.com/marketplace/search/?query=alquiler%20monte%20grande"><span class="ico" style="background:#1877f2">FB</span><div><b>Marketplace de Facebook</b><small>"alquiler monte grande"</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" data-copiar="alquileres monte grande" href="https://www.facebook.com/search/groups/?q=alquileres%20monte%20grande"><span class="ico" style="background:#1877f2">FB</span><div><b>Grupos de Facebook</b><small>Muchos dueños publican en grupos del barrio</small></div><span class="flecha">›</span></a>
   <a class="portal" target="_blank" rel="noopener" href="https://www.google.com/search?q=alquiler+%22due%C3%B1o+directo%22+%22monte+grande%22&tbs=qdr:w"><span class="ico" style="background:#4285f4">G</span><div><b>Google, última semana</b><small>"alquiler dueño directo Monte Grande"</small></div><span class="flecha">›</span></a>
   <div class="nota" style="margin-top:14px">💡 Cuidado con avisos de dueño directo que piden una seña o transferencia antes de ver el lugar. Siempre visitalo primero.</div>
 </section>
@@ -235,6 +235,8 @@ summary{font-weight:700;cursor:pointer}
   <div class="anios" id="aAnios"></div>
   <a class="portal" target="_blank" rel="noopener" id="lnkMLgnc"><span class="ico" style="background:#ffe600;color:#2d3277">ML</span><div><b>MercadoLibre · con GNC</b><small>Zona sur, dueño directo</small></div><span class="flecha">›</span></a>
   <a class="portal" target="_blank" rel="noopener" id="lnkFB"><span class="ico" style="background:#1877f2">FB</span><div><b>Marketplace de Facebook</b><small id="lnkFBtxt">Sedanes, con tus años y tu presupuesto</small></div><span class="flecha">›</span></a>
+  <div style="font-size:13px;font-weight:700;color:var(--gris);margin:0 2px 6px">Marketplace por modelo (sedanes de esos años)</div>
+  <div class="anios" id="fbModelos"></div>
   <a class="portal" target="_blank" rel="noopener" id="lnkG"><span class="ico" style="background:#4285f4">G</span><div><b>Google, última semana</b><small>"dueño directo" sedán en Monte Grande</small></div><span class="flecha">›</span></a>
 
   <h2>Mis autos</h2>
@@ -492,12 +494,18 @@ function linksAutos() {
   const d = +req.desde || 2007, h = +req.hasta || 2012, anios = [];
   for (let y = Math.min(d, h); y <= Math.max(d, h) && anios.length < 12; y++) anios.push(y);
   $('#aAnios').innerHTML = anios.map(y => `<a target="_blank" rel="noopener" href="${ml}bsas-gba-sur/${y}/dueno-directo/">${y}</a>`).join('');
-  const fb = new URL('https://www.facebook.com/marketplace/category/vehicles');
-  fb.searchParams.set('minYear', d); fb.searchParams.set('maxYear', h); fb.searchParams.set('carType', 'sedan');
-  if (+req.presu) fb.searchParams.set('maxPrice', +req.presu);
-  fb.searchParams.set('exact', 'false');
-  $('#lnkFB').href = fb.toString();
-  $('#lnkFBtxt').textContent = `Sedanes ${d}-${h}${+req.presu ? ' hasta $ ' + (+req.presu).toLocaleString('es-AR') : ''}`;
+  const fbBuscar = texto => {
+    const u = new URL('https://www.facebook.com/marketplace/search/');
+    u.searchParams.set('query', texto);
+    u.searchParams.set('minYear', Math.min(d, h)); u.searchParams.set('maxYear', Math.max(d, h));
+    if (+req.presu) u.searchParams.set('maxPrice', +req.presu);
+    return u.toString();
+  };
+  const textoGeneral = `sedan${req.combs.includes('GNC') ? ' gnc' : ''}`;
+  $('#lnkFB').href = fbBuscar(textoGeneral); $('#lnkFB').dataset.copiar = textoGeneral;
+  const modelos = ['Corsa Classic', 'Fiat Siena', 'Ford Fiesta sedan', 'Peugeot 207 sedan', 'Renault Logan', 'Renault Symbol', 'VW Voyage', 'Ford Focus sedan', 'Chevrolet Prisma', 'Peugeot 307 sedan', 'Fiat Linea', 'Toyota Corolla'];
+  $('#fbModelos').innerHTML = modelos.map(m => `<a target="_blank" rel="noopener" data-copiar="${m}" href="${fbBuscar(m)}">${m.replace(" sedan", "")}</a>`).join('');
+  $('#lnkFBtxt').textContent = `Busca "${textoGeneral}" · ${d}-${h}${+req.presu ? ' hasta $ ' + (+req.presu).toLocaleString('es-AR') : ''}`;
   $('#lnkG').href = 'https://www.google.com/search?tbs=qdr:w&q=' + encodeURIComponent(`"dueño directo" sedán ${req.combs.includes('GNC') ? 'GNC ' : ''}"Monte Grande" ${d}..${h}`);
 }
 function pintarReq() {
@@ -584,8 +592,14 @@ $('#autosLista').addEventListener('input', e => {
 });
 pintarReq(); pintarAutos();
 
+// Facebook a veces abre Marketplace sin escribir la búsqueda: copiamos el texto para pegarlo
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-copiar]'); if (!a) return;
+  try { navigator.clipboard.writeText(a.dataset.copiar); toast(`Copiado "${a.dataset.copiar}": si no aparece, pegalo en el buscador`); } catch (x) {}
+});
+
 // ===== ACTUALIZACIONES =====
-const VERSION = '2026-11-28.4';
+const VERSION = '2026-11-28.5';
 const hoyStr = () => new Date().toLocaleDateString('es-AR');
 async function revisarVersion(manual) {
   // automática: una sola vez por día; manual: siempre
