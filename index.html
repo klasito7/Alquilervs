@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6c414">
+<title>Alquilervs · Alquileres en Monte Grande</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<style>
+:root{
+  --amarillo:#f6c414; --negro:#17140f; --papel:#fbf7ee; --tarjeta:#fff; --gris:#6f685c; --linea:#e7dfcf;
+  --rojo:#d63a2a; --verde:#2f8a4c; --azul:#2c5fa8; --radio:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--papel);color:var(--negro);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+header{background:var(--amarillo);padding:calc(env(safe-area-inset-top) + 14px) 16px 12px;border-bottom:3px solid var(--negro);position:sticky;top:0;z-index:5}
+.cartel{display:flex;align-items:center;gap:10px}
+.cartel h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1}
+.cartel small{display:block;font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.logo{width:38px;height:38px;flex:none}
+nav{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1 1 0;min-width:0;border:2px solid var(--negro);background:transparent;border-radius:999px;padding:7px 4px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--negro);color:var(--amarillo)}
+nav .cuenta[hidden]{display:none}
+nav button[data-tab=robot]{flex:0 0 52px}
+nav .cuenta{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--rojo);color:#fff;font-size:11px;line-height:18px}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 40px)}
+section{display:none}section.on{display:block}
+.filtros{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:12px;margin-bottom:12px}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fila+.fila{margin-top:10px}
+.chip{border:1.5px solid var(--linea);background:var(--papel);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--negro);border-color:var(--negro);color:#fff}
+label.campo{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--gris);gap:3px;flex:1 1 120px}
+input[type=number],input[type=text],input[type=url],select,textarea{border:1.5px solid var(--linea);background:#fff;border-radius:10px;padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:60px}
+.interruptor{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.interruptor input{width:20px;height:20px;accent-color:var(--negro)}
+.resumen{font-size:13px;color:var(--gris);margin:4px 2px 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.aviso{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;margin-bottom:12px;display:flex;flex-direction:column}
+.foto{position:relative;aspect-ratio:16/9;background:#eee7d8 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#b5aa94;font-size:40px}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.etiquetas{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;padding:3px 8px;border-radius:6px;background:var(--negro);color:#fff}
+.tag.nuevo{background:var(--rojo)}
+.tag.si{background:var(--verde)}
+.tag.no{background:#7b2c22}
+.tag.temp{background:var(--azul)}
+.cuerpo{padding:12px}
+.precio{font-size:22px;font-weight:900;letter-spacing:-.3px}
+.precio small{font-size:13px;font-weight:600;color:var(--gris)}
+.titulo{font-weight:700;margin:2px 0 4px}
+.dir{font-size:14px;color:var(--gris)}
+.datos{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.datos span{white-space:nowrap}
+.fuente{font-size:12px;color:var(--gris);margin-top:6px}
+.acciones{display:flex;gap:8px;margin-top:10px}
+.btn{border:2px solid var(--negro);background:var(--negro);color:#fff;border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;flex:1}
+.btn.claro{background:#fff;color:var(--negro)}
+.btn.chico{flex:0 0 auto;padding:9px 11px}
+.btn.amarillo{background:var(--amarillo);color:var(--negro)}
+.vacio{text-align:center;color:var(--gris);padding:30px 10px}
+.vacio b{display:block;color:var(--negro);font-size:18px;margin-bottom:4px}
+.portal{display:flex;align-items:center;gap:12px;background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:12px;margin-bottom:10px;text-decoration:none}
+.portal .ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;flex:none;font-size:15px}
+.portal div{flex:1}
+.portal b{display:block}
+.portal small{color:var(--gris);font-size:13px}
+.portal .flecha{font-size:22px;color:var(--gris)}
+h2{font-size:18px;margin:18px 2px 8px}
+h2:first-child{margin-top:4px}
+.nota{background:#fff6cf;border:1px solid #efd97a;border-radius:var(--radio);padding:10px 12px;font-size:14px;margin-bottom:12px}
+.item{background:var(--tarjeta);border:1px solid var(--linea);border-left:6px solid var(--gris);border-radius:var(--radio);padding:12px;margin-bottom:10px}
+.item[data-estado="Para ver"]{border-left-color:var(--amarillo)}
+.item[data-estado="Llamé"]{border-left-color:var(--azul)}
+.item[data-estado="Visité"]{border-left-color:#8a4fbf}
+.item[data-estado="Me gusta"]{border-left-color:var(--verde)}
+.item[data-estado="Descartado"]{opacity:.55}
+.item .top{display:flex;gap:8px;align-items:flex-start}
+.item .top div{flex:1;min-width:0}
+.item a.link{font-size:13px;color:var(--azul);word-break:break-all}
+.item select{width:auto;padding:5px 8px;font-size:14px}
+.item textarea{margin-top:8px;font-size:14px;min-height:44px}
+.form{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.fuenteEstado{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:14px}
+.fuenteEstado:last-child{border:0}
+.ok{color:var(--verde);font-weight:700}.mal{color:var(--rojo);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%) translateY(120px);background:var(--negro);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .25s;z-index:20}
+.toast.on{transform:translateX(-50%) translateY(0)}
+details{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);padding:10px 12px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+@media (min-width:700px){
+  #lista{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #lista .aviso{margin:0}
+  #lista .vacio{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="cartel">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="6" width="36" height="24" rx="4" fill="#17140f"/><path d="M8 30v8M32 30v8" stroke="#17140f" stroke-width="3"/><path d="M20 11l-8 7h3v6h10v-6h3z" fill="#f6c414"/></svg>
+    <div><h1>Alquilervs</h1><small>Alquileres en Monte Grande</small></div>
+  </div>
+  <nav>
+    <button data-tab="avisos" class="on">Avisos<span class="cuenta" id="cNuevos" hidden></span></button>
+    <button data-tab="dueno">🔑 Dueños</button>
+    <button data-tab="milista">⭐ Lista<span class="cuenta" id="cLista" hidden style="background:#17140f;color:#f6c414"></span></button>
+    <button data-tab="robot">🤖</button>
+  </nav>
+</header>
+
+<main>
+<!-- AVISOS -->
+<section id="avisos" class="on">
+  <div class="filtros">
+    <div class="fila" id="fTipo">
+      <button class="chip on" data-v="vivienda">Depto, casa y PH</button>
+      <button class="chip" data-v="Departamento">Depto</button>
+      <button class="chip" data-v="casa">Casa o PH</button>
+      <button class="chip" data-v="todo">Todo</button>
+    </div>
+    <div class="fila">
+      <label class="campo">Zona
+        <select id="fZona">
+          <option value="mg">Monte Grande</option>
+          <option value="cerca">Monte Grande y alrededores</option>
+          <option value="todas">Todas</option>
+        </select>
+      </label>
+      <label class="campo">Precio máximo ($)
+        <input type="number" id="fPrecio" inputmode="numeric" placeholder="Sin tope" step="50000" min="0">
+      </label>
+      <label class="campo">Ambientes
+        <select id="fAmb"><option value="0">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select>
+      </label>
+    </div>
+    <div class="fila">
+      <label class="interruptor"><input type="checkbox" id="fMascotas" checked> Ocultar los que no aceptan mascotas</label>
+    </div>
+    <div class="fila">
+      <label class="interruptor"><input type="checkbox" id="fNuevos"> Solo nuevos</label>
+      <label class="interruptor"><input type="checkbox" id="fTemporal" checked> Ocultar temporarios</label>
+      <label class="campo" style="flex:0 1 170px">Ordenar
+        <select id="fOrden"><option value="nuevo">Más nuevos</option><option value="barato">Más baratos</option><option value="caro">Más caros</option></select>
+      </label>
+    </div>
+  </div>
+  <div class="resumen"><span id="resumen">Cargando…</span><span id="actualizado"></span></div>
+  <div id="lista"></div>
+  <details>
+    <summary>Avisos que ocultaste (<span id="nOcultos">0</span>)</summary>
+    <p style="font-size:14px;color:var(--gris)">Tocá uno para que vuelva a aparecer.</p>
+    <div id="ocultos"></div>
+  </details>
+</section>
+
+<!-- DUEÑO DIRECTO -->
+<section id="dueno">
+  <div class="nota">Estos portales no dejan que un robot lea sus avisos, así que acá tenés las búsquedas armadas. Si ves uno que te gusta, pegá su link en <b>⭐ Lista</b> (o compartilo a esta app si la instalaste).</div>
+  <h2>ZonaProp · dueño directo</h2>
+  <a class="portal" target="_blank" rel="noopener" href="https://www.zonaprop.com.ar/departamentos-alquiler-monte-grande-esteban-echeverria-dueno-directo.html"><span class="ico" style="background:#f15a29">ZP</span><div><b>Departamentos</b><small>Monte Grande · solo dueños</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" href="https://www.zonaprop.com.ar/casas-alquiler-monte-grande-esteban-echeverria-dueno-directo.html"><span class="ico" style="background:#f15a29">ZP</span><div><b>Casas</b><small>Monte Grande · solo dueños</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" href="https://www.zonaprop.com.ar/ph-alquiler-monte-grande-esteban-echeverria-dueno-directo.html"><span class="ico" style="background:#f15a29">ZP</span><div><b>PH</b><small>Monte Grande · solo dueños</small></div><span class="flecha">›</span></a>
+  <h2>Argenprop</h2>
+  <a class="portal" target="_blank" rel="noopener" href="https://www.argenprop.com/departamentos/alquiler/monte-grande"><span class="ico" style="background:#5a2d82">AP</span><div><b>Departamentos</b><small>En "Más filtros" → Tipo de anunciante → Dueño directo</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" href="https://www.argenprop.com/casas/alquiler/monte-grande"><span class="ico" style="background:#5a2d82">AP</span><div><b>Casas</b><small>En "Más filtros" → Tipo de anunciante → Dueño directo</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" href="https://www.argenprop.com/ph/alquiler/monte-grande"><span class="ico" style="background:#5a2d82">AP</span><div><b>PH</b><small>En "Más filtros" → Tipo de anunciante → Dueño directo</small></div><span class="flecha">›</span></a>
+  <h2>Otros lugares</h2>
+  <a class="portal" target="_blank" rel="noopener" href="https://inmuebles.mercadolibre.com.ar/alquiler/bsas-gba-sur/esteban-echeverria/dueno-directo/"><span class="ico" style="background:#ffe600;color:#2d3277">ML</span><div><b>MercadoLibre</b><small>Esteban Echeverría · dueño directo (suele haber pocos)</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" href="https://www.facebook.com/marketplace/search/?query=alquiler%20monte%20grande"><span class="ico" style="background:#1877f2">FB</span><div><b>Marketplace de Facebook</b><small>"alquiler monte grande"</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" href="https://www.facebook.com/search/groups/?q=alquileres%20monte%20grande"><span class="ico" style="background:#1877f2">FB</span><div><b>Grupos de Facebook</b><small>Muchos dueños publican en grupos del barrio</small></div><span class="flecha">›</span></a>
+  <a class="portal" target="_blank" rel="noopener" href="https://www.google.com/search?q=alquiler+%22due%C3%B1o+directo%22+%22monte+grande%22&tbs=qdr:w"><span class="ico" style="background:#4285f4">G</span><div><b>Google, última semana</b><small>"alquiler dueño directo Monte Grande"</small></div><span class="flecha">›</span></a>
+  <div class="nota" style="margin-top:14px">💡 Cuidado con avisos de dueño directo que piden una seña o transferencia antes de ver el lugar. Siempre visitalo primero.</div>
+</section>
+
+<!-- MI LISTA -->
+<section id="milista">
+  <form class="form" id="formLink">
+    <b>⭐ Guardar link</b>
+    <input type="url" id="nUrl" placeholder="Pegá el link del aviso" required>
+    <div class="fila">
+      <input type="text" id="nTitulo" placeholder="Qué es (ej. 2 amb. calle Alem)" style="flex:2 1 180px">
+      <input type="text" id="nPrecio" placeholder="Precio" inputmode="numeric" style="flex:1 1 90px">
+    </div>
+    <button class="btn amarillo" type="submit">Guardar</button>
+  </form>
+  <div class="fila" id="fEstado" style="margin-bottom:10px"></div>
+  <div id="items"></div>
+  <details>
+    <summary>Pasar la lista a otro celu</summary>
+    <p style="font-size:14px;color:var(--gris)">La lista queda guardada en este celu. Para pasarla a otro, copiá el código y pegalo allá.</p>
+    <div class="fila"><button class="btn claro chico" id="copiar" type="button">Copiar lista</button><button class="btn claro chico" id="pegar" type="button">Pegar lista</button></div>
+  </details>
+</section>
+
+<!-- ROBOT -->
+<section id="robot">
+  <div class="nota">El robot revisa las webs de las inmobiliarias tres veces por día (6, 13 y 19 h) y junta sus alquileres acá. No lee ZonaProp, Argenprop ni Facebook.</div>
+  <div class="filtros" id="estadoFuentes">Cargando…</div>
+  <details>
+    <summary>Sumar otra inmobiliaria</summary>
+    <p style="font-size:14px">Pasale a Claude el link de la página de alquileres de la inmobiliaria, o agregala vos en <code>fuentes.json</code> del repo (copiá un bloque y cambiá nombre y links).</p>
+  </details>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const guardar = (k, v) => { try { localStorage.setItem('alq_' + k, JSON.stringify(v)); } catch (e) {} };
+const leer = (k, d) => { try { const v = localStorage.getItem('alq_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plata = (n, m) => n == null ? 'Consultar' : (m === 'USD' ? 'USD ' : '$ ') + n.toLocaleString('es-AR');
+const CERCA = ['Monte Grande', 'El Jagüel', 'Luis Guillón', '9 de Abril', 'Canning'];
+const ESTADOS = ['Para ver', 'Llamé', 'Visité', 'Me gusta', 'Descartado'];
+
+let datos = { avisos: [], fuentes: [], actualizado: null };
+let filtros = Object.assign({ tipo: 'vivienda', zona: 'mg', precio: '', amb: '0', mascotas: true, nuevos: false, temporal: true, orden: 'nuevo' }, leer('filtros', {}));
+let ocultos = new Set(leer('ocultos', []));
+let lista = leer('lista', []);
+let filtroEstado = 'todos';
+const visitaAnterior = leer('ultimaVisita', null);
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+
+// pestañas
+$$('nav button').forEach(b => b.onclick = () => {
+  $$('nav button').forEach(x => x.classList.toggle('on', x === b));
+  $$('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+  scrollTo(0, 0);
+});
+
+// filtros
+function cargarFiltros() {
+  $$('#fTipo .chip').forEach(c => c.classList.toggle('on', c.dataset.v === filtros.tipo));
+  $('#fZona').value = filtros.zona; $('#fPrecio').value = filtros.precio; $('#fAmb').value = filtros.amb;
+  $('#fMascotas').checked = filtros.mascotas; $('#fNuevos').checked = filtros.nuevos;
+  $('#fTemporal').checked = filtros.temporal; $('#fOrden').value = filtros.orden;
+}
+$$('#fTipo .chip').forEach(c => c.onclick = () => { filtros.tipo = c.dataset.v; cambio(); });
+[['#fZona', 'zona'], ['#fPrecio', 'precio'], ['#fAmb', 'amb'], ['#fOrden', 'orden']].forEach(([s, k]) => $(s).addEventListener('input', e => { filtros[k] = e.target.value; cambio(); }));
+[['#fMascotas', 'mascotas'], ['#fNuevos', 'nuevos'], ['#fTemporal', 'temporal']].forEach(([s, k]) => $(s).onchange = e => { filtros[k] = e.target.checked; cambio(); });
+function cambio() { guardar('filtros', filtros); cargarFiltros(); pintar(); }
+
+const esNuevo = a => visitaAnterior && a.visto_primero > visitaAnterior;
+
+function pasa(a) {
+  if (ocultos.has(a.id)) return false;
+  const t = a.tipo || 'Otro';
+  if (filtros.tipo === 'vivienda' && !['Departamento', 'Casa', 'PH', 'Dúplex'].includes(t)) return false;
+  if (filtros.tipo === 'Departamento' && t !== 'Departamento') return false;
+  if (filtros.tipo === 'casa' && !['Casa', 'PH', 'Dúplex'].includes(t)) return false;
+  if (filtros.zona === 'mg' && a.localidad && a.localidad !== 'Monte Grande') return false;
+  if (filtros.zona === 'cerca' && a.localidad && !CERCA.includes(a.localidad)) return false;
+  const tope = parseInt(filtros.precio, 10);
+  if (tope && a.precio != null && a.moneda !== 'USD' && a.precio > tope) return false;
+  const amb = parseInt(filtros.amb, 10);
+  const ambA = a.ambientes || (a.dormitorios != null ? a.dormitorios + 1 : null);
+  if (amb && ambA != null && ambA < amb) return false;
+  if (filtros.mascotas && a.mascotas === 'no') return false;
+  if (filtros.temporal && a.temporal) return false;
+  if (filtros.nuevos && !esNuevo(a)) return false;
+  return true;
+}
+
+function tarjeta(a) {
+  const tags = [];
+  if (esNuevo(a)) tags.push('<span class="tag nuevo">Nuevo</span>');
+  if (a.mascotas === 'si') tags.push('<span class="tag si">🐾 Acepta mascotas</span>');
+  if (a.mascotas === 'no') tags.push('<span class="tag no">Sin mascotas</span>');
+  if (a.temporal) tags.push('<span class="tag temp">Temporario</span>');
+  const datosA = [a.tipo, a.ambientes && a.ambientes + ' amb.', a.dormitorios != null && a.dormitorios + ' dorm.', a.m2 && a.m2 + ' m²'].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+  const guardado = lista.some(i => i.url === a.url);
+  return `<article class="aviso">
+    <div class="foto">🏠${a.imagen ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(a.imagen)}" alt="" onerror="this.remove()">` : ''}<div class="etiquetas">${tags.join('')}</div></div>
+    <div class="cuerpo">
+      <div class="precio">${plata(a.precio, a.moneda)}${a.expensas ? ` <small>+ $ ${a.expensas.toLocaleString('es-AR')} expensas</small>` : ''}</div>
+      <div class="titulo">${esc(a.titulo)}</div>
+      <div class="dir">📍 ${esc(a.direccion || a.localidad || 'Sin dirección')}</div>
+      <div class="datos">${datosA}</div>
+      <div class="fuente">${esc(a.fuente_nombre)} · visto desde ${new Date(a.visto_primero).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' })}</div>
+      <div class="acciones">
+        <a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Ver aviso</a>
+        <button class="btn claro chico" data-guardar="${a.id}">${guardado ? '⭐ Guardado' : '☆ Guardar'}</button>
+        <button class="btn claro chico" data-ocultar="${a.id}" title="Ocultar">✕</button>
+      </div>
+    </div></article>`;
+}
+
+function pintar() {
+  let vis = datos.avisos.filter(pasa);
+  const val = a => a.precio == null || a.moneda === 'USD' ? Infinity : a.precio;
+  if (filtros.orden === 'barato') vis.sort((a, b) => val(a) - val(b));
+  else if (filtros.orden === 'caro') vis.sort((a, b) => (val(b) === Infinity ? -1 : val(b)) - (val(a) === Infinity ? -1 : val(a)));
+  else vis.sort((a, b) => b.visto_primero.localeCompare(a.visto_primero));
+  const nuevos = datos.avisos.filter(a => pasa(a) && esNuevo(a)).length;
+  $('#cNuevos').hidden = !nuevos; $('#cNuevos').textContent = nuevos;
+  $('#resumen').textContent = `${vis.length} aviso${vis.length === 1 ? '' : 's'}${nuevos ? ` · ${nuevos} nuevo${nuevos === 1 ? '' : 's'}` : ''}`;
+  $('#lista').innerHTML = vis.length ? vis.map(tarjeta).join('') :
+    `<div class="vacio"><b>${datos.avisos.length ? 'Nada con estos filtros' : 'Todavía no hay avisos'}</b>${datos.avisos.length ? 'Probá ampliar la zona o el precio, o mirá la pestaña Dueño directo.' : 'El robot los va a traer en su próxima vuelta.'}</div>`;
+  const oc = datos.avisos.filter(a => ocultos.has(a.id));
+  $('#nOcultos').textContent = oc.length;
+  $('#ocultos').innerHTML = oc.map(a => `<div class="fuenteEstado" data-mostrar="${a.id}" style="cursor:pointer"><span>${esc(a.titulo)}</span><span>${plata(a.precio, a.moneda)}</span></div>`).join('');
+}
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-guardar]'), o = e.target.closest('[data-ocultar]'), m = e.target.closest('[data-mostrar]');
+  if (g) {
+    const a = datos.avisos.find(x => x.id === g.dataset.guardar);
+    const i = lista.findIndex(x => x.url === a.url);
+    if (i >= 0) { lista.splice(i, 1); toast('Sacado de Mi lista'); }
+    else { lista.unshift({ id: Date.now().toString(36), url: a.url, titulo: a.titulo, precio: plata(a.precio, a.moneda), direccion: a.direccion, estado: 'Para ver', nota: '', fecha: new Date().toISOString() }); toast('⭐ Guardado en Mi lista'); }
+    guardar('lista', lista); pintar(); pintarLista();
+  }
+  if (o) { ocultos.add(o.dataset.ocultar); guardar('ocultos', [...ocultos]); pintar(); toast('Aviso oculto'); }
+  if (m) { ocultos.delete(m.dataset.mostrar); guardar('ocultos', [...ocultos]); pintar(); }
+});
+
+// Mi lista
+function pintarLista() {
+  $('#cLista').hidden = !lista.length; $('#cLista').textContent = lista.length;
+  $('#fEstado').innerHTML = ['todos', ...ESTADOS].map(s => {
+    const n = s === 'todos' ? lista.length : lista.filter(i => i.estado === s).length;
+    return `<button class="chip ${filtroEstado === s ? 'on' : ''}" data-est="${s}">${s === 'todos' ? 'Todos' : s} ${n}</button>`;
+  }).join('');
+  const vis = lista.filter(i => filtroEstado === 'todos' || i.estado === filtroEstado);
+  $('#items').innerHTML = vis.length ? vis.map(i => `<div class="item" data-estado="${esc(i.estado)}" data-id="${i.id}">
+    <div class="top"><div><b>${esc(i.titulo || 'Aviso guardado')}</b>${i.precio ? ` · ${esc(i.precio)}` : ''}<br>
+      <a class="link" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60))}</a></div>
+      <button class="btn claro chico" data-borrar="${i.id}" title="Borrar">🗑</button></div>
+    <div class="fila" style="margin-top:8px"><select data-cambiar="${i.id}">${ESTADOS.map(s => `<option ${s === i.estado ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      <span style="font-size:12px;color:var(--gris)">${new Date(i.fecha).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' })}</span></div>
+    <textarea data-nota="${i.id}" placeholder="Notas: teléfono, qué piden, qué te dijeron…">${esc(i.nota)}</textarea>
+  </div>`).join('') : `<div class="vacio"><b>${lista.length ? 'Nada en este estado' : 'Tu lista está vacía'}</b>Guardá avisos con ☆ o pegá links de cualquier lado.</div>`;
+}
+$('#fEstado').onclick = e => { const b = e.target.closest('[data-est]'); if (b) { filtroEstado = b.dataset.est; pintarLista(); } };
+$('#items').addEventListener('change', e => {
+  const id = e.target.dataset.cambiar; if (!id) return;
+  lista.find(i => i.id === id).estado = e.target.value; guardar('lista', lista); pintarLista();
+});
+$('#items').addEventListener('input', e => {
+  const id = e.target.dataset.nota; if (!id) return;
+  lista.find(i => i.id === id).nota = e.target.value; guardar('lista', lista);
+});
+$('#items').addEventListener('click', e => {
+  const b = e.target.closest('[data-borrar]'); if (!b) return;
+  if (!confirmarBorrado(b)) return;
+  lista = lista.filter(i => i.id !== b.dataset.borrar); guardar('lista', lista); pintarLista(); pintar(); toast('Borrado');
+});
+function confirmarBorrado(b) { // dos toques para borrar, sin ventanas emergentes
+  if (b.dataset.seguro) return true;
+  b.dataset.seguro = '1'; b.textContent = '¿Borrar?'; setTimeout(() => { delete b.dataset.seguro; b.textContent = '🗑'; }, 2500);
+  return false;
+}
+$('#formLink').onsubmit = e => {
+  e.preventDefault();
+  const url = $('#nUrl').value.trim(); if (!url) return;
+  if (lista.some(i => i.url === url)) { toast('Ese link ya está en tu lista'); return; }
+  let titulo = $('#nTitulo').value.trim();
+  if (!titulo) { try { titulo = 'Aviso de ' + new URL(url).hostname.replace('www.', '').split('.')[0]; } catch (x) {} }
+  lista.unshift({ id: Date.now().toString(36), url, titulo, precio: $('#nPrecio').value.trim(), estado: 'Para ver', nota: '', fecha: new Date().toISOString() });
+  guardar('lista', lista); e.target.reset(); filtroEstado = 'todos'; pintarLista(); toast('⭐ Guardado');
+};
+$('#copiar').onclick = async () => {
+  const txt = 'ALQV1:' + btoa(unescape(encodeURIComponent(JSON.stringify(lista))));
+  try { await navigator.clipboard.writeText(txt); toast('Lista copiada'); } catch (e) { prompt('Copiá este código:', txt); }
+};
+$('#pegar').onclick = async () => {
+  let txt = ''; try { txt = await navigator.clipboard.readText(); } catch (e) {}
+  if (!txt.startsWith('ALQV1:')) txt = prompt('Pegá el código de la lista:') || '';
+  try {
+    const nueva = JSON.parse(decodeURIComponent(escape(atob(txt.trim().slice(6)))));
+    let n = 0; nueva.forEach(i => { if (!lista.some(x => x.url === i.url)) { lista.push(i); n++; } });
+    guardar('lista', lista); pintarLista(); toast(`${n} avisos sumados`);
+  } catch (e) { toast('Ese código no sirve'); }
+};
+
+// compartir un link a la app (?url=...)
+(() => {
+  const p = new URLSearchParams(location.search);
+  const url = p.get('url') || (p.get('text') || '').match(/https?:\/\/\S+/)?.[0];
+  if (url) { $('#nUrl').value = url; $('#nTitulo').value = p.get('title') || ''; $('nav [data-tab=milista]').click(); history.replaceState(null, '', location.pathname); }
+})();
+
+// robot
+function pintarRobot() {
+  const f = datos.fuentes || [];
+  $('#estadoFuentes').innerHTML = (datos.actualizado ? `<div style="font-size:14px;margin-bottom:6px">Última vuelta: <b>${new Date(datos.actualizado).toLocaleString('es-AR', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}</b></div>` : '<div>El robot todavía no dio su primera vuelta.</div>') +
+    f.map(x => `<div class="fuenteEstado"><span><b>${esc(x.nombre)}</b>${x.web ? `<br><a href="${esc(x.web)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--gris)">${esc(x.web.replace(/^https?:\/\//, ''))}</a>` : ''}${x.error ? `<br><small style="color:var(--gris)">${esc(x.error.slice(0, 120))}</small>` : ''}</span>
+      <span class="${x.ok ? 'ok' : 'mal'}" style="text-align:right;white-space:nowrap">${x.ok ? '✓' : '✗'} ${x.cantidad}</span></div>`).join('');
+}
+
+async function cargar() {
+  cargarFiltros(); pintarLista();
+  try {
+    const r = await fetch('data/avisos.json?t=' + Date.now(), { cache: 'no-store' });
+    datos = await r.json();
+    if (datos.actualizado) $('#actualizado').textContent = 'Actualizado ' + new Date(datos.actualizado).toLocaleString('es-AR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  } catch (e) { $('#resumen').textContent = 'No se pudieron cargar los avisos'; }
+  pintar(); pintarRobot();
+  if (datos.actualizado) guardar('ultimaVisita', datos.actualizado);
+}
+cargar();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

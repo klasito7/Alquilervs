@@ -1,0 +1,44 @@
+{
+  "_ayuda": "Cada fuente es una web de inmobiliaria. inicio = páginas con el listado; detalle = parte del link que tienen las fichas de cada propiedad (expresión regular); solo_alquiler = true si el listado ya es solo de alquileres. Para sumar una inmobiliaria, copiá un bloque y cambiá los datos.",
+  "fuentes": [
+    {
+      "id": "gotelli",
+      "nombre": "Gotelli Propiedades",
+      "web": "https://www.gotellipropiedades.com.ar",
+      "inicio": ["https://www.gotellipropiedades.com.ar/estado/en-alquiler/"],
+      "detalle": "/propiedad/\\d+_",
+      "solo_alquiler": true,
+      "max_paginas": 10
+    },
+    {
+      "id": "gastongonzalez",
+      "nombre": "Gastón González Propiedades",
+      "web": "https://gastongonzalezprop.com.ar",
+      "inicio": [
+        "https://gastongonzalezprop.com.ar/estado/en-alquiler/",
+        "https://gastongonzalezprop.com.ar/ciudad/esteban-echeverria/"
+      ],
+      "detalle": "/propiedad/[^/]+/?$",
+      "solo_alquiler": false,
+      "max_paginas": 10
+    },
+    {
+      "id": "ballestrero",
+      "nombre": "Ballestrero Inmobiliaria",
+      "web": "https://www.ballestreroinmob.com.ar",
+      "inicio": ["https://www.ballestreroinmob.com.ar/propiedades"],
+      "detalle": "/propiedad/\\d+",
+      "solo_alquiler": false,
+      "max_paginas": 15
+    },
+    {
+      "id": "aiello",
+      "nombre": "Marcelo Aiello Inmobiliaria",
+      "web": "https://www.marceloaiello.com.ar",
+      "inicio": ["https://www.marceloaiello.com.ar/propiedades"],
+      "detalle": "/propiedad/\\d+",
+      "solo_alquiler": false,
+      "max_paginas": 15
+    }
+  ]
+}
