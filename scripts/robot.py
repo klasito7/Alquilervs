@@ -200,9 +200,11 @@ def leer_detalle(url, fuente):
     descripcion = meta(soup, "og:description", "description")
     imagen = meta(soup, "og:image")
     texto = re.sub(r"[ \t\r\f\v]+", " ", soup.get_text("\n", strip=True))
+    precio, moneda = buscar_precio(texto)  # con el texto completo: en algunas webs el precio va al final
     for corte in ("Propiedades relacionadas", "Propiedades similares", "Otras propiedades"):
-        if corte in texto:
-            texto = texto[:texto.index(corte)]
+        i = texto.find(corte)
+        if i > 300:
+            texto = texto[:i]
 
     direccion = ""
     for el in soup.select('[class*="address"], [class*="direccion"], [class*="ubicacion"], address'):
@@ -215,7 +217,6 @@ def leer_detalle(url, fuente):
         if m:
             direccion = m.group(1).strip()
 
-    precio, moneda = buscar_precio(texto)
     expensas = None
     m = re.search(r"expensas?\s*:?\s*\$\s?(\d{1,3}(?:\.\d{3})+|\d{4,})", texto, re.I) or \
         re.search(r"\$\s?(\d{1,3}(?:\.\d{3})+|\d{4,})\s*\n?\s*de expensas", texto, re.I)
