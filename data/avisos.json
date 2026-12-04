@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03T11:26:53+00:00",
+ "actualizado": "2026-12-04T17:54:10+00:00",
  "fuentes": [
   {
    "id": "gotelli",
@@ -22,7 +22,7 @@
    "nombre": "Ballestrero Inmobiliaria",
    "web": "https://www.ballestreroinmob.com.ar",
    "ok": true,
-   "cantidad": 21,
+   "cantidad": 24,
    "error": ""
   },
   {
@@ -35,6 +35,102 @@
   }
  ],
  "avisos": [
+  {
+   "titulo": "Excelente departamento en alquiler",
+   "precio": 500000,
+   "moneda": "ARS",
+   "expensas": null,
+   "ambientes": 2,
+   "dormitorios": 1,
+   "m2": 30,
+   "tipo": "Departamento",
+   "localidad": "El Jagüel",
+   "direccion": "Lugones 308, Esquina Dardo Rocha, El Jaguel",
+   "mascotas": "no",
+   "imagen": "https://staticbp.com/img/prop_new_b/284/00284751-01.jpg",
+   "descripcion": "Hermoso departamento de 2 ambientes en muy buen estado.&nbsp;\r\ncuenta con cocina comedor, con mueble de bajomesada y alacena hechos en melamina, con campana, cocina y termotanque. instalaci&oacute;n para lavarropas autom&aacute;ticos.\r\nun dormitorio con placard empotrado.\r\nba&ntilde;o completo con d",
+   "alquiler": true,
+   "temporal": false,
+   "detalle_fecha": "2026-12-04T17:54:10+00:00",
+   "id": "0aff896402d6",
+   "url": "https://www.ballestreroinmob.com.ar/propiedad/284751",
+   "fuente": "ballestrero",
+   "fuente_nombre": "Ballestrero Inmobiliaria",
+   "visto_primero": "2026-12-04T17:54:10+00:00",
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
+  },
+  {
+   "titulo": "DEPARTAMENTO DE 2 AMBIENTES CERCANO AL CENTRO",
+   "precio": 500000,
+   "moneda": "ARS",
+   "expensas": 115000,
+   "ambientes": 2,
+   "dormitorios": null,
+   "m2": 40,
+   "tipo": "Departamento",
+   "localidad": "Monte Grande",
+   "direccion": "Ocantos 686, Monte Grande, Monte Grande",
+   "mascotas": "?",
+   "imagen": "https://staticbp.com/img/prop_new_b/747/00747446-departamento-en-alquiler-monte-grande-01-201zd.jpg",
+   "descripcion": "&nbsp;\r\n\r\n\tdepartamento de 2 ambientes cercano al centro de monte grande.\r\n\tplanta baja al frente. todo el&eacute;ctrico.\r\n\tel mismo cuenta con cocina comedor, muebles bajo mesada en melamina.\r\n\tdormitorio con placard.\r\n\tba&ntilde;o completo con ducha.\r\n\tpatio con parrilla y lavadero comunitario.",
+   "alquiler": true,
+   "temporal": false,
+   "detalle_fecha": "2026-12-04T17:54:10+00:00",
+   "id": "876cd79853e0",
+   "url": "https://www.ballestreroinmob.com.ar/propiedad/747446",
+   "fuente": "ballestrero",
+   "fuente_nombre": "Ballestrero Inmobiliaria",
+   "visto_primero": "2026-12-04T17:54:10+00:00",
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
+  },
+  {
+   "titulo": "Depto. 3 ambientes céntrico",
+   "precio": 800000,
+   "moneda": "ARS",
+   "expensas": 115000,
+   "ambientes": 3,
+   "dormitorios": 2,
+   "m2": 60,
+   "tipo": "Departamento",
+   "localidad": "Adrogué",
+   "direccion": "Macías 655, Adrogué",
+   "mascotas": "no",
+   "imagen": "https://staticbp.com/img/prop_new_b/502/00502734-01.jpg",
+   "descripcion": "&iexcl;excelente depto. de 3 ambientes al frente con balc&oacute;n en pleno centro de adrogu&eacute;!&nbsp;\r\n\r\n\tubicaci&oacute;n inmejorable: en el coraz&oacute;n de adrogu&eacute;, con cercan&iacute;a inmediata a la estaci&oacute;n de trenes y m&uacute;ltiples l&iacute;neas de colectivo.&nbsp;\r\n\tca",
+   "alquiler": true,
+   "temporal": false,
+   "detalle_fecha": "2026-12-04T17:54:10+00:00",
+   "id": "4471dae88864",
+   "url": "https://www.ballestreroinmob.com.ar/propiedad/502734",
+   "fuente": "ballestrero",
+   "fuente_nombre": "Ballestrero Inmobiliaria",
+   "visto_primero": "2026-12-04T17:54:10+00:00",
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
+  },
+  {
+   "titulo": "DEPARTAMENTO CENTRICO",
+   "precio": 850000,
+   "moneda": "ARS",
+   "expensas": null,
+   "ambientes": null,
+   "dormitorios": null,
+   "m2": null,
+   "tipo": "Departamento",
+   "localidad": "Monte Grande",
+   "direccion": "Gral. Rodriguez 345, Monte Grande",
+   "mascotas": "?",
+   "imagen": "https://staticbp.com/img/prop_new_b/747/00747572-departamento-en-alquiler-monte-grande-01-204aj.jpg",
+   "descripcion": "Amplio semipiso ubicado en el centro de monte grande.-\r\ncuenta con dos dormitorios, cocina integrada al living/comedor, toilette y ba&ntilde;o principal. ademas tiene\r\ndos balcones en su frente y contrafrente, lo que lo hace muy luminiso.\r\n\r\nconsulte al whastapp 113 603 7150",
+   "alquiler": true,
+   "temporal": false,
+   "detalle_fecha": "2026-12-04T17:54:10+00:00",
+   "id": "2d68c012e1fe",
+   "url": "https://www.marceloaiello.com.ar/propiedad/747572",
+   "fuente": "aiello",
+   "fuente_nombre": "Marcelo Aiello Inmobiliaria",
+   "visto_primero": "2026-12-04T17:54:10+00:00",
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
+  },
   {
    "titulo": "ALQUILER DE DEPARTAMENTO EN LUIS GUILLÓN",
    "precio": 500000,
@@ -57,7 +153,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-12-03T11:26:53+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquier Monte Grande Departamento de 4 Ambientes en Planta Baja con Cochera",
@@ -81,7 +177,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-30T22:27:28+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "DEPARTAMENTO DE 2 AMBIENTES TODO ELÉCTRICO EN ALQUILER",
@@ -105,7 +201,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-30T22:27:28+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Casa en alquiler de 1 dormitorio c/ cochera en Monte Grande",
@@ -129,7 +225,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquiler Monte Grande Departamento 2 Ambientes Duplex",
@@ -153,7 +249,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquiler Monte Grande Barrio Mirasoles – Amplio y Comodo Duplex 3 Dormitorios mas Escritorio!",
@@ -177,7 +273,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquiler Monte Grande Departamento de 2 Ambientes Primer Piso al Frente sin Cochera",
@@ -201,7 +297,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Departamento en alquiler c/ cochera en Monte Grande",
@@ -225,7 +321,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "ALQUILER DEPARTAMENTO MONOAMBIENTE A 2 CUADRAS DE LA ESTACION!",
@@ -249,7 +345,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquiler Monte Grande Departamento 2 dormitorios!!",
@@ -273,7 +369,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquiler Monte Grande – El Jaguel Dúplex de 2 Dormitorios con entrada para 1 auto y jardin al fondo",
@@ -297,7 +393,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquiler Casa de 2 dormitorios Loma Verde Llavallol",
@@ -321,7 +417,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquiler Ezeiza Departamento PH al fondo de 1 dormitorio patio y parrilla",
@@ -345,7 +441,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquiler Monte Grande Galpon/Deposito/Local 600M2 (10×60) Zona Comercial",
@@ -369,7 +465,7 @@
    "fuente": "gotelli",
    "fuente_nombre": "Gotelli Propiedades",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "LOCAL EN ALQUILER EN PASEO MALVINAS",
@@ -393,7 +489,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "DÚPLEX EN ALQUILER EN TRISTÁN SUAREZ",
@@ -417,7 +513,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Departamento de 2 Ambientes Pleno Centro",
@@ -441,31 +537,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
-  },
-  {
-   "titulo": "Local en Alquiler en Paseo Malvinas",
-   "precio": 450000,
-   "moneda": "ARS",
-   "expensas": 50000,
-   "ambientes": 1,
-   "dormitorios": null,
-   "m2": 20,
-   "tipo": "Local",
-   "localidad": "Monte Grande",
-   "direccion": "Malvinas Y Fair, Monte Grande, Monte Grande",
-   "mascotas": "?",
-   "imagen": "https://staticbp.com/img/prop_new_b/746/00746150-01.jpg",
-   "descripcion": "Local en alquiler- paseo malvinas (malvinas y fair)\r\n\r\ncaracter&iacute;sticas del mismo:\r\n\r\n\tlocal de 20 m2&nbsp;en galeria comercial.\r\n\tfrente y luminosidad: amplia vidriera con rejas y ventanales con arcos que aportan excelente luz natural y visibilidad - exhibici&oacute;n.\r\n\tinterior: piso cer&aa",
-   "alquiler": true,
-   "temporal": false,
-   "detalle_fecha": "2026-12-03T11:26:53+00:00",
-   "id": "65760e1f9871",
-   "url": "https://www.ballestreroinmob.com.ar/propiedad/746150",
-   "fuente": "ballestrero",
-   "fuente_nombre": "Ballestrero Inmobiliaria",
-   "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Monoambiente con cochera cercano al centro",
@@ -489,7 +561,31 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
+  },
+  {
+   "titulo": "Local en Alquiler en Paseo Malvinas",
+   "precio": 450000,
+   "moneda": "ARS",
+   "expensas": 50000,
+   "ambientes": 1,
+   "dormitorios": null,
+   "m2": 20,
+   "tipo": "Local",
+   "localidad": "Monte Grande",
+   "direccion": "Malvinas Y Fair, Monte Grande, Monte Grande",
+   "mascotas": "?",
+   "imagen": "https://staticbp.com/img/prop_new_b/746/00746150-01.jpg",
+   "descripcion": "Local en alquiler- paseo malvinas (malvinas y fair)\r\n\r\ncaracter&iacute;sticas del mismo:\r\n\r\n\tlocal de 20 m2&nbsp;en galeria comercial.\r\n\tfrente y luminosidad: amplia vidriera con rejas y ventanales con arcos que aportan excelente luz natural y visibilidad - exhibici&oacute;n.\r\n\tinterior: piso cer&aa",
+   "alquiler": true,
+   "temporal": false,
+   "detalle_fecha": "2026-12-03T11:26:53+00:00",
+   "id": "65760e1f9871",
+   "url": "https://www.ballestreroinmob.com.ar/propiedad/746150",
+   "fuente": "ballestrero",
+   "fuente_nombre": "Ballestrero Inmobiliaria",
+   "visto_primero": "2026-11-28T18:38:04+00:00",
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "OPORTUNIDAD: AMPLIO MONOAMBIENTE CON COCHERA",
@@ -513,7 +609,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "EXCELENTE DEPARTAMENTO DE 2 AMBIENTES EN VENTA Y ALQUILER",
@@ -537,7 +633,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "IMPECABLE DEPARTAMENTO DE 2 AMBIENTES EN ALQUILER – EXCELENTE UBICACIÓN CÉNTRICA",
@@ -561,7 +657,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Monoambiente frente a la estación – 1° piso al frente",
@@ -585,7 +681,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Departamento de 2 Ambientes Cercano al Centro",
@@ -609,7 +705,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "DEPARTAMENTO EN ALQUILER CON EXCELENTE UBICACIÓN CERCANO ESTACIÓN EZEIZA",
@@ -633,7 +729,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Oficina Uso Profesional Excelente ubicación con Cochera",
@@ -657,7 +753,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Excelente duplex de 3 ambientes",
@@ -681,7 +777,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Oportunidad Playón excelente zona de Ezeiza.!!!",
@@ -705,7 +801,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "2 AMBIENTES A ESTRENAR CON COCHERA – CANNING",
@@ -729,7 +825,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "LOCAL / OFICINA EN ALQUILER – EXCELENTE UBICACIÓN EN MONTE GRANDE CENTRO",
@@ -753,7 +849,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Alquiler de Galpón",
@@ -777,7 +873,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "ALQUILER DE CASA EN SAINT THOMAS SUR",
@@ -801,7 +897,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "Importante Local Esquina sobre Ruta 205",
@@ -825,7 +921,7 @@
    "fuente": "ballestrero",
    "fuente_nombre": "Ballestrero Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "INTERESANTE PROPUESTA",
@@ -849,7 +945,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "LOCAL CENTRICO",
@@ -873,7 +969,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "LOCAL CENTRICO",
@@ -897,7 +993,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "IDEAL PARA VARIOS DESTINOS",
@@ -921,7 +1017,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "LOCAL CENTRICO EN MONTE GRANDE",
@@ -945,7 +1041,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "INTERESANTE PROPUESTA",
@@ -969,7 +1065,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "DEPARTAMENTO A ESTRENAR",
@@ -993,7 +1089,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "GRAN DEPARTAMENTO",
@@ -1017,7 +1113,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "HERMOSO DUPLEX",
@@ -1041,7 +1137,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "MARCELO AIELLO - INMOBILIARIA",
@@ -1065,7 +1161,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "DEPARTAMENTO",
@@ -1089,7 +1185,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "DEPARTAMENTO CENTRICO",
@@ -1113,7 +1209,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "LOCAL SOBRE AVENIDA",
@@ -1137,7 +1233,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "HERMOSO DEPARTAMENTO",
@@ -1161,7 +1257,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "DEPARTAMENTO CENTRICO",
@@ -1185,7 +1281,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "CASA IDEAL TODO DESTINO",
@@ -1209,7 +1305,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "HERMOSO DEPARTAMENTO",
@@ -1233,7 +1329,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "AMPLIO DEPARTAMENTO",
@@ -1257,7 +1353,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "DOS AMBIENTES EN ALQUILER",
@@ -1281,7 +1377,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "HERMOSO DEPARTAMENTO",
@@ -1305,7 +1401,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   },
   {
    "titulo": "DEPARTAMENTO CENTRICO",
@@ -1329,31 +1425,7 @@
    "fuente": "aiello",
    "fuente_nombre": "Marcelo Aiello Inmobiliaria",
    "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
-  },
-  {
-   "titulo": "LOCAL PINTORESCO EN ALQUILER",
-   "precio": 400000,
-   "moneda": "ARS",
-   "expensas": null,
-   "ambientes": null,
-   "dormitorios": null,
-   "m2": null,
-   "tipo": "Local",
-   "localidad": "Monte Grande",
-   "direccion": "Ocantos Y Rondeau, Monte Grande",
-   "mascotas": "?",
-   "imagen": "https://staticbp.com/img/prop_new_b/522/00522881-01.jpg",
-   "descripcion": "Local de estilo antiguo, ubicado sobre calle de transito en monte grande a muy pocas cuadras de la estacion monte grande y del hospital del bicentenario, ofrece un espacio unico y encantador par cualquier destino.\r\nsi esta buscando un espacio con caracter y personalidad, este local es ideal.\r\n\r\ncont",
-   "alquiler": true,
-   "temporal": false,
-   "detalle_fecha": "2026-12-03T11:26:53+00:00",
-   "id": "74d7d350f293",
-   "url": "https://www.marceloaiello.com.ar/propiedad/522881",
-   "fuente": "aiello",
-   "fuente_nombre": "Marcelo Aiello Inmobiliaria",
-   "visto_primero": "2026-11-28T18:38:04+00:00",
-   "visto_ultimo": "2026-12-03T11:26:53+00:00"
+   "visto_ultimo": "2026-12-04T17:54:10+00:00"
   }
  ]
 }
